@@ -1,0 +1,23 @@
+# Keeps the knowledge graph about *this* app.
+#
+# Same syntax as .gitignore. graphify reads .gitignore as well, and applies this
+# file last — so it can only ever exclude more, never re-include something
+# .gitignore already dropped. Use it for paths that must stay in version control
+# but must never reach the graph.
+
+# Generated platform scaffolding. Required to build the app, but not a design
+# decision this project made, and it crowds real nodes out of query results:
+# these six folders alone were 117 of 1828 nodes before being excluded.
+android/
+ios/
+linux/
+macos/
+web/
+windows/
+
+# Binary assets. Icons and fonts carry no architecture, and graphify runs vision
+# extraction on images — the one part of the pipeline that costs LLM tokens.
+assets/
+
+# graphify already skips build/, .dart_tool/ (via .gitignore) and graphify-out/
+# (built in), so they are deliberately not repeated here.

@@ -1,0 +1,65 @@
+name: flutter_structure
+description: "A Flutter application structure with clear layer ownership: screens and layouts render, controllers think, managers own reusable concerns, states hold shared values, storages persist."
+publish_to: 'none'
+
+# version: <build-name>+<build-number>
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.12.2
+
+# Every dependency below has exactly one owning layer. If a package has no
+# owner, it does not belong here — see docs/SUMMARY.md ("Dependency owners").
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # UI ─ used directly by components
+  cupertino_icons: ^1.0.8
+
+  # Owned by RedirectorManager
+  go_router: ^17.5.0
+
+  # Owned by ApiManager
+  dio: ^5.11.0
+
+  # Owned by ConnectionManager / ConnectivityState
+  connectivity_plus: ^7.3.1
+
+  # Owned by PreferencesStorage
+  shared_preferences: ^2.5.5
+
+  # Owned by SecureStorage
+  flutter_secure_storage: ^11.0.0
+
+  # Owned by LogManager
+  logger: ^2.7.0
+
+  # Owned by DateUtility / formatting utilities
+  intl: ^0.20.3
+
+# State management is intentionally absent: this project uses ChangeNotifier
+# with ListenableBuilder, both built into Flutter. See docs/core/states.
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  mocktail: ^1.0.5
+
+flutter:
+  uses-material-design: true
+
+  # Uncomment once files exist under assets/.
+  # assets:
+  #   - assets/images/
+  #   - assets/icons/
+
+  # fonts:
+  #   - family: Inter
+  #     fonts:
+  #       - asset: assets/fonts/Inter-Regular.ttf
+  #       - asset: assets/fonts/Inter-Medium.ttf
+  #         weight: 500
+  #       - asset: assets/fonts/Inter-SemiBold.ttf
+  #         weight: 600
