@@ -105,7 +105,7 @@ Then run the review checklist of every layer README you touched.
 - resources plural: `users.model.dart`, `apis/endpoint/users/`
 - one public class per file; the class name matches the filename
 - no `index.dart` barrel files — import the exact file
-- new markdown uses `kebab-case`: `activity-log.md`, `some-description-changes.md`
+- new markdown uses `kebab-case`: `some-description-changes.md`
 
 The layer READMEs (`APIS.README.md`) and the two top-level docs (`SUMMARY.md`, `INSTRUCTIONS.md`) keep their current names. The routing table in `CLAUDE.md` addresses them by name, so renaming them would break every reference for no gain.
 
@@ -160,7 +160,6 @@ A change is finished when all of these hold:
 - [ ] No logic exists in a third copy — the third occurrence became a utility.
 - [ ] The checklist of every touched layer README passes.
 - [ ] Behavior outside the requested change is unaltered.
-- [ ] `docs/activity-log.md` has one new line: the date and a ten-word summary.
 
 ## Testing
 
